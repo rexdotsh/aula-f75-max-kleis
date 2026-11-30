@@ -38,6 +38,16 @@ test.each<[string, unknown, Partial<Row>[]]>([
     [{ short: null, long: null }],
   ],
   ['accounts not allowed are left out', [claude('other', 'one', 1, 1), claude('b', 'two', 1, 1)], [{ id: 'b' }]],
+  [
+    'a primary account shows even when not allowed',
+    [{ ...claude('other', 'one', 1, 1), isPrimary: true }],
+    [{ id: 'other', primary: true }],
+  ],
+  [
+    'a disabled primary account stays hidden',
+    [{ ...claude('other', 'one', 1, 1), isPrimary: true, enabled: false }],
+    [],
+  ],
   ['disabled accounts are left out', [{ ...claude('a', 'one', 1, 1), enabled: false }], []],
   ['a configured name replaces the kleis label', [claude('a', 'long label', 1, 1)], [{ label: 'short' }]],
   ['usage outside 0-100 is clamped', [claude('a', 'one', 140, -3)], [{ short: 100, long: 0 }]],

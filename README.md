@@ -15,12 +15,12 @@ bun start                 # refresh the screen every few minutes
 
 Everything account-specific lives in `.env`, which is not tracked:
 
-| Variable                 | Meaning                                                               |
-| ------------------------ | --------------------------------------------------------------------- |
-| `KLEIS_URL`              | the kleis server                                                      |
-| `KLEIS_TOKEN`            | its `ADMIN_TOKEN`                                                     |
-| `KLEIS_ACCOUNTS`         | IDs of the accounts to show, comma separated; any others are hidden   |
-| `KLEIS_NAMES`            | `label=name` pairs to show instead of kleis labels (6 characters fit) |
-| `KLEIS_INTERVAL_MINUTES` | how often to refresh, default 5                                       |
+| Variable                 | Meaning                                                                           |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| `KLEIS_URL`              | the kleis server                                                                  |
+| `KLEIS_TOKEN`            | its `ADMIN_TOKEN`                                                                 |
+| `KLEIS_ACCOUNTS`         | IDs of the accounts to show, comma separated; others are hidden, except primaries |
+| `KLEIS_NAMES`            | `label=name` pairs to show instead of kleis labels (6 characters fit)             |
+| `KLEIS_INTERVAL_MINUTES` | how often to refresh, default 5                                                   |
 
 Each upload flashes the keyboard's own progress screen for about 1.5s, so the dashboard is only sent again when it changed.

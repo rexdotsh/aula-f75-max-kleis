@@ -15,6 +15,8 @@ const ALERT = 90;
 const NAME_CHARS = 6;
 const PRIMARY_HEIGHT = 36;
 const LINE_HEIGHT = 11;
+// Secondary lines tighten to this when there are more of them; a 7-pixel glyph still keeps a 2-pixel gap.
+const MIN_LINE_HEIGHT = 9;
 
 function level(percent: number): Color {
   if (percent >= ALERT) return rgb(255, 40, 40);
@@ -79,10 +81,12 @@ export function dashboard(rows: readonly Row[]): Frame {
   }
   const others = rows.filter((candidate) => !candidate.primary);
   if (y > 1 && others.length > 0) frame.rect(0, y - 2, WIDTH, 1, RULE);
+  const fit = Math.floor((HEIGHT - y + 2) / Math.max(1, others.length));
+  const lineHeight = Math.max(MIN_LINE_HEIGHT, Math.min(LINE_HEIGHT, fit));
   for (const row of others) {
-    if (y + LINE_HEIGHT - 2 > HEIGHT) break;
+    if (y + lineHeight - 2 > HEIGHT) break;
     secondary(frame, row, y);
-    y += LINE_HEIGHT;
+    y += lineHeight;
   }
   return frame;
 }

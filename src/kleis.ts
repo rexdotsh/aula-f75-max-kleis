@@ -53,14 +53,16 @@ export interface Selection {
   names: ReadonlyMap<string, string>;
 }
 
-/** The rows for kleis's `/admin/accounts` response: the enabled Claude and Codex accounts that are allowed. */
+/** The rows for kleis's `/admin/accounts` response: the enabled Claude and Codex accounts that are allowed,
+ * plus each provider's primary account even if it is not, since that is the one in use. */
 export function rows(body: unknown, { allowed, names }: Selection): Row[] {
   const accounts = object(body)?.accounts;
   if (!Array.isArray(accounts)) throw new TypeError('kleis returned no account list');
   return accounts.flatMap((value): Row[] => {
     const account = object(value);
     const { id, provider, label, isPrimary, enabled } = account ?? {};
-    if (typeof id !== 'string' || !isProvider(provider) || enabled !== true || !allowed.has(id)) return [];
+    if (typeof id !== 'string' || !isProvider(provider) || enabled !== true || !(allowed.has(id) || isPrimary === true))
+      return [];
     const shown = typeof label === 'string' && label ? label : provider;
     return [
       {
